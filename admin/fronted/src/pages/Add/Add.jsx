@@ -1,4 +1,5 @@
 import React from 'react'
+import './Add.css'
 import { assets } from '../../assets/assets'
 import axios from "axios"
 import { useState } from 'react'
@@ -38,7 +39,7 @@ const Add = () => {
                 <textarea name="description" rows="6" placeholder='Write conetnt here' required></textarea>
             </div>
             <div className="add-category-price ">
-                <div className="add-category">
+                <div className="add-category flex-col">
                     <p>Product category</p>
                     <select name="category" >
                         <option value="Salad">Salad</option>
@@ -51,7 +52,12 @@ const Add = () => {
                         <option value="Noodles">Noodles</option>
                     </select>
                 </div>
+                <div className="add-price flex-col">
+                    <p>product price</p>
+                    <input type="Number" name='price' placeholder='$20' />
+                </div>
             </div>
+            <button type='submit' className="add-btn">ADD</button>
         </form>
     </div>
   )
