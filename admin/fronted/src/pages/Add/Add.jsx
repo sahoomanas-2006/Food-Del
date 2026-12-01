@@ -1,16 +1,33 @@
 import React from 'react'
 import { assets } from '../../assets/assets'
+import axios from "axios"
+import { useState } from 'react'
 
 const Add = () => {
+
+    const [image,setImage] = useState(false);
+    const [data,setData] = useState({
+        name:"",
+        description:"",
+        price:"",
+        category:"Salad"
+    })
+
+    const onChangeHandler = (event) =>{
+        const name = event.target.name
+        const value = event.target.value
+        setData(data=>({...data,[name]:value}))
+    }
+
   return (
     <div className='add'>
         <form className='flex-col'>
-            <div className="add-image-upload flex-col">
+            <div className="add-img-upload flex-col">
                 <p>Upload Image</p>
                 <label htmlFor="image">
                     <img src={assets.upload_area} alt="" />
                 </label>
-                <input type="file" id='image' hiddenn required />
+                <input onChange={(e)=>setImage(e.target.files[0])} type="file" id='image' hidden required />
             </div>
             <div className="add-product-name flex-col">
                 <p>product name</p>
@@ -24,14 +41,14 @@ const Add = () => {
                 <div className="add-category">
                     <p>Product category</p>
                     <select name="category" >
-                        <option value=""></option>
-                        <option value=""></option>
-                        <option value=""></option>
-                        <option value=""></option>
-                        <option value=""></option>
-                        <option value=""></option>
-                        <option value=""></option>
-                        <option value=""></option>
+                        <option value="Salad">Salad</option>
+                        <option value="Rolls">Rolls</option>
+                        <option value="Deserts">Deserts</option>
+                        <option value="Sandwitch">Sandwitch</option>
+                        <option value="Cake">Cake</option>
+                        <option value="Pure Veg">Pure Veg</option>
+                        <option value="Pasta">Pasta</option>
+                        <option value="Noodles">Noodles</option>
                     </select>
                 </div>
             </div>
